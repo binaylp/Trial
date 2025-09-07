@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Repayment Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-white">Mortgage Calculator</h1>
+                <p class="mt-2 text-lg text-white">Estimate your mortgage repayments with ease.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                
+                <!-- Calculator Form -->
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-lg">
+                    <form id="mortgage-form">
+                        <!-- Loan Amount -->
+                        <div class="mb-4">
+                            <label for="loan-amount" class="block text-sm font-medium text-white mb-1">Loan Amount ($)</label>
+                            <input type="number" id="loan-amount" class="form-input w-full p-3 bg-gray-100 dark:bg-gray-700 border-transparent rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 500000" required>
+                        </div>
+
+                        <!-- Interest Rate -->
+                        <div class="mb-4">
+                            <label for="interest-rate" class="block text-sm font-medium text-white mb-1">Interest Rate (%)</label>
+                            <input type="number" id="interest-rate" step="0.01" class="form-input w-full p-3 bg-gray-100 dark:bg-gray-700 border-transparent rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 3.5" required>
+                        </div>
+
+                        <!-- Loan Term -->
+                        <div class="mb-4">
+                            <label for="loan-term" class="block text-sm font-medium text-white mb-1">Loan Term (Years)</label>
+                            <input type="number" id="loan-term" class="form-input w-full p-3 bg-gray-100 dark:bg-gray-700 border-transparent rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 30" required>
+                        </div>
+
+                        <!-- Repayment Type -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-white mb-2">Repayment Type</label>
+                            <div class="flex items-center space-x-4">
+                                <label class="flex items-center">
+                                    <input type="radio" name="repayment-type" value="p&i" class="form-radio h-4 w-4 text-blue-600" checked>
+                                    <span class="ml-2 text-white">Principal & Interest</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="repayment-type" value="io" class="form-radio h-4 w-4 text-blue-600">
+                                    <span class="ml-2 text-white">Interest Only</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Interest Only Term (Conditional) -->
+                        <div id="interest-only-term-container" class="interest-only-term-container mb-4">
+                            <label for="interest-only-term" class="block text-sm font-medium text-white mb-1">Interest Only Term (Years)</label>
+                            <input type="number" id="interest-only-term" class="form-input w-full p-3 bg-gray-100 dark:bg-gray-700 border-transparent rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 5">
+                        </div>
+
+                        <!-- Calculate Button -->
+                        <button type="submit" class="btn-primary w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            Calculate
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Display -->
+                <div id="results-card" class="lg:col-span-3 bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-lg results-card">
+                    <h2 class="text-2xl font-bold text-white mb-4">Your Estimated Repayments</h2>
+                    
+                    <div class="text-center mb-6">
+                        <p id="repayment-period" class="text-lg text-white">Monthly Repayment</p>
+                        <p id="monthly-repayment" class="text-4xl md:text-5xl font-bold text-white">$0.00</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="text-center bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                            <p class="text-sm font-medium text-white">Total Principal</p>
+                            <p id="total-principal" class="text-2xl font-semibold text-white">$0.00</p>
+                        </div>
+                        <div class="text-center bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                            <p class="text-sm font-medium text-white">Total Interest</p>
+                            <p id="total-interest" class="text-2xl font-semibold text-white">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-64 flex items-center justify-center">
+                        <canvas id="repayment-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
